@@ -30,6 +30,7 @@
 | 10 | [Expense spreadsheet, who changed what, where the money went](handoff/2026-11-25-expense-export-history-spending.md) | — | X-DSI-agent · **done** (#19) | auto | Fri 27 Nov |
 | 11 | ["New since you last looked" on Expenses](handoff/2026-11-28-new-since-last-look.md) | — | X-DSI-agent · **done** (#24, landed via #25) | auto | Sun 29 Nov |
 | 12 | [Trip recap once the trip is over](handoff/2026-11-30-trip-recap.md) | — | X-DSI-agent · **done** (#27) | auto | Tue 1 Dec |
+| 13 | [Share "who owes whom" on WhatsApp](handoff/2026-11-30-whatsapp-balances.md) | — | X-DSI-agent · in progress | auto | Tue 1 Dec |
 
 ## Next
 
