@@ -4,8 +4,8 @@ Generic, so they work for any trip on Trip Planner v1.x.
 
 | File | Use |
 |---|---|
-| [Trip-Planner-User-Guide.pdf](Trip-Planner-User-Guide.pdf) | 5 pages (A5): what the app does, joining and installing, the trip, expenses, settling up. Screens show a sample trip. |
-| [Welcome-to-Trip-Planner.jpg](Welcome-to-Trip-Planner.jpg) | 1080×1350 welcome card for WhatsApp. Post it with the trip's invite link as the caption: step 1 says "Tap the trip link below this picture". |
+| [Trip-Planner-User-Guide.pdf](Trip-Planner-User-Guide.pdf) | 5 pages (A5): what the app does, joining with a link or starting a new trip, installing, expenses, settling up. Screens show a sample trip ("Ooty getaway"). |
+| [Welcome-to-Trip-Planner.jpg](Welcome-to-Trip-Planner.jpg) | 1080×1350 welcome card for WhatsApp. Post it with a trip's invite link as the caption (step 1 says "Tap the trip link below this picture"). It also tells people without a link how to start their own trip. |
 
 ## Changing them
 

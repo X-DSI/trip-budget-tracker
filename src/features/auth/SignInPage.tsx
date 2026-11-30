@@ -36,7 +36,7 @@ export function SignInPage() {
         <AppLogo className="mx-auto h-16 w-16" />
         <h1 className="mt-4 text-2xl font-semibold text-slate-900">Trip Planner</h1>
         <p className="mt-2 text-slate-600">
-          Plan the trip together, log expenses on the road, and split them fairly between families.
+          Plan the trip together, log expenses on the road, and share the costs between families.
         </p>
 
         <button

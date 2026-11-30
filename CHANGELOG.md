@@ -24,6 +24,11 @@ The release for real trips. Generic guides, a trip runbook and a live-deploy fre
   for WhatsApp, both generic so they work for any trip, plus a runbook for organisers: before,
   during and after a trip, the freeze, daily backups and emergency fixes.
 
+### Changed
+
+- **Gentler wording.** The app and its guides now say "share the costs between families" instead
+  of "split fairly".
+
 ## 0.2.0 (25 Nov 2026)
 
 The family test build: everything up to the dry run on 30 Nov.

@@ -3,7 +3,7 @@
 <img src="docs/brand/logo-512.png" alt="" width="96" align="right">
 
 One shared app for travelling together. Plan the days, log every expense on the road, split it
-fairly between families of any size, and settle up with UPI at the end, even with no signal.
+between families of any size, and settle up with UPI at the end, even with no signal.
 
 **Use it:** https://x-dsi-trip-budget.web.app · **Test site:** https://x-dsi-trip-budget-dev.web.app
 

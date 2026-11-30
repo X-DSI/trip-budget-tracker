@@ -6,7 +6,7 @@ Instructions for any AI agent working in this repository.
 
 A shared trip planner and expense splitter for a group of families travelling together. Adults
 sign in, plan the trip (dates, places, distance, cars/buses/trains/flights), set a budget, log
-expenses on the road and split them fairly between families of different sizes (equally per
+expenses on the road and split them between families of different sizes (equally per
 family, per head, or dish by dish). At the end it shows who owes whom and offers UPI links to settle.
 
 It is an **offline-first PWA** for phones and desktops. Mobile signal is unreliable on Indian

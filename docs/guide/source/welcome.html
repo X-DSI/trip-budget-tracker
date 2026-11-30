@@ -6,35 +6,38 @@ body { width: 1080px; height: 1350px; font-family: "DM Sans", sans-serif; color:
   background: repeating-conic-gradient(from 0deg, rgba(254,243,199,.10) 0deg 7deg, transparent 7deg 20deg);
   -webkit-mask: radial-gradient(circle, #000 18%, transparent 55%); mask: radial-gradient(circle, #000 18%, transparent 55%); }
 .mtn { position: absolute; bottom: 0; left: 0; width: 100%; height: 300px; }
-.wrap { position: relative; padding: 70px 84px 0; text-align: center; }
+.wrap { position: relative; padding: 56px 84px 0; text-align: center; }
 .logo { width: 176px; height: 176px; border-radius: 48px; box-shadow: 0 18px 50px rgba(0,0,0,.3); }
 .kicker { margin-top: 36px; font-size: 30px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ccfbf1; }
 h1 { font-size: 98px; line-height: 1; font-weight: 800; margin-top: 14px; letter-spacing: -.02em; text-shadow: 0 4px 24px rgba(0,0,0,.18); }
 .sub { font-size: 36px; margin-top: 20px; color: #f0fdfa; line-height: 1.3; }
-.card { margin: 44px auto 0; width: 860px; background: #fff; color: #0f172a; border-radius: 40px; padding: 38px 48px; text-align: left; box-shadow: 0 20px 60px rgba(15,23,42,.25); }
+.card { margin: 36px auto 0; width: 860px; background: #fff; color: #0f172a; border-radius: 40px; padding: 38px 48px; text-align: left; box-shadow: 0 20px 60px rgba(15,23,42,.25); }
 .card h2 { font-size: 34px; color: #0f766e; }
 ol { list-style: none; counter-reset: s; margin-top: 16px; }
-li { counter-increment: s; display: flex; align-items: center; gap: 22px; font-size: 32px; line-height: 1.25; padding: 10px 0; }
+li { counter-increment: s; display: flex; align-items: center; gap: 22px; font-size: 31px; line-height: 1.25; padding: 8px 0; }
 li + li { border-top: 2px solid #f1f5f9; }
 li::before { content: counter(s); flex: none; width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(160deg,#0d9488,#f59e0b); color: #fff; font-weight: 800; font-size: 28px; display: flex; align-items: center; justify-content: center; }
-.pills { position: absolute; left: 0; right: 0; bottom: 56px; display: flex; justify-content: center; gap: 18px; }
+.own { margin-top: 14px; padding-top: 18px; border-top: 2px dashed #e2e8f0; font-size: 27px; line-height: 1.35; color: #475569; }
+.own b { color: #0f766e; }
+.pills { position: absolute; left: 0; right: 0; bottom: 40px; display: flex; justify-content: center; gap: 18px; }
 .pills span { background: rgba(15,61,58,.55); border: 2px solid rgba(255,255,255,.35); border-radius: 999px; padding: 14px 28px; font-size: 27px; font-weight: 600; }
 </style></head><body>
 <div class="rays"></div>
 <svg class="mtn" viewBox="0 0 1080 300" preserveAspectRatio="none"><path d="M-200 300 L260 40 L720 300Z" fill="#134e4a" opacity=".9"/><path d="M360 300 L820 20 L1280 300Z" fill="#0f3d3a" opacity=".9"/></svg>
 <div class="wrap">
   <img class="logo" src="../../brand/logo.svg">
-  <div class="kicker">You're invited</div>
+  <div class="kicker">Travel together</div>
   <h1>Welcome to<br>Trip Planner</h1>
-  <p class="sub">Plan the trip together, track every rupee,<br>and split it fairly between families.</p>
+  <p class="sub">Plan the trip together, track every rupee,<br>and share the costs between families.</p>
   <div class="card">
-    <h2>Join in a minute</h2>
+    <h2>Got a trip link? Join in a minute</h2>
     <ol>
       <li>Tap the trip link below this picture</li>
       <li>Continue with Google</li>
       <li>Join the trip and pick your family</li>
       <li>Add the app to your home screen</li>
     </ol>
+    <p class="own">No link? Open <b>x-dsi-trip-budget.web.app</b>, sign in and tap <b>Plan a trip</b> to start your own.</p>
   </div>
 </div>
 <div class="pills"><span>Works offline</span><span>Free</span><span>Pay with UPI</span></div>
