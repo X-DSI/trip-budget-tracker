@@ -33,7 +33,10 @@ test('every screen shows the version and the credits @more', async ({ page }, te
   await page.goto('/more');
   const about = page.getByTestId('about-footer');
   await expect(about).toBeVisible();
-  await expect(about).toContainText('Trip Planner');
+  await expect(about.getByTestId('about-name')).toHaveText('Trip Planner Test');
+  const description = about.getByTestId('about-description');
+  await expect(description).toContainText('share the costs');
+  await expect(description).toContainText('This is the test app');
   await expect(about.getByTestId('app-version')).toHaveText(/^v\d+\.\d+\.\d+ · \w+ · /);
   await expect(about.getByRole('link', { name: 'DSI' })).toHaveAttribute(
     'href',

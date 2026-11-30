@@ -11,8 +11,8 @@
       OAuth redirect URI for `x-dsi-trip-budget.web.app`, repository variables.
 - [x] Dev Firebase project `x-dsi-trip-budget-dev`, deploy service accounts, GitHub environments
       `preview` and `production`. Live deploy works.
-- [ ] Invite `X-DSI-agent` with Write; add the `main` ruleset.
-- [ ] Approve and merge the freeze switch (#32); set the `FREEZE` repository variable two days
+- [x] Invite `X-DSI-agent` with Write; add the `main` ruleset (30 Nov).
+- [x] Approve and merge the freeze switch (#32); set the `FREEZE` repository variable two days
       before each trip (needs admin).
 
 ## Handoffs

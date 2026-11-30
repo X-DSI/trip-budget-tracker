@@ -1,5 +1,6 @@
 import { AUTHOR_URL, REPO_URL, build, channel, versionLabel } from '../lib/version';
 import { AppLogo } from './Icons';
+import { brandFor } from '../lib/brand';
 
 const link = 'font-medium text-teal-700 underline-offset-2 hover:underline';
 
@@ -25,6 +26,7 @@ export function AppFooter({
   className?: string;
 }) {
   const site = channel(build.projectId);
+  const brand = brandFor(build.projectId);
   const about = layout === 'about';
   const align = layout === 'sidebar' ? 'justify-start text-left' : 'justify-center text-center';
   const box = {
@@ -37,7 +39,9 @@ export function AppFooter({
       {about && (
         <>
           <AppLogo className="h-16 w-16 drop-shadow-sm" />
-          <p className="text-base font-semibold text-slate-900">Trip Planner</p>
+          <p className="text-base font-semibold text-slate-900" data-testid="about-name">
+            {brand.name}
+          </p>
         </>
       )}
       <p className={`flex flex-wrap items-center gap-x-2 gap-y-1 ${align}`}>
@@ -59,6 +63,23 @@ export function AppFooter({
           </span>
         )}
       </p>
+      {about && (
+        <div
+          className="max-w-sm space-y-1 text-center text-sm text-slate-600"
+          data-testid="about-description"
+        >
+          <p>
+            Plan trips with other families, log expenses on the road (even with no signal), and
+            share the costs. Settle up with UPI at the end.
+          </p>
+          {brand.test && (
+            <p className="text-xs text-slate-500">
+              This is the test app, for trying out new features. Anything added here isn’t part of a
+              real trip.
+            </p>
+          )}
+        </div>
+      )}
       <p className={align}>
         <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={link}>
           Built
