@@ -16,13 +16,19 @@ teal to orange. [`logo-512.png`](logo-512.png) is a rendered copy for documents,
 | `$` | `#b45309` | The dollar sign |
 | Mountains | `#134e4a`, `#0f3d3a` | Left and right peaks |
 
-Everything that shows the logo comes from the master:
+**Test logo:** [`logo-test.svg`](logo-test.svg), the same shapes in night colours (`#312e81` →
+`#7c3aed` → `#c026d3`) with `</>` in the sun, so nobody opens the test app by mistake.
+[`src/lib/brand.ts`](../../src/lib/brand.ts) gives the live project the real logo and the name
+"Trip Planner"; every other build (the test site, PR previews, local and e2e) gets the test logo,
+the name "Trip Planner Test" and a purple status bar.
 
-- `public/favicon.svg`: a copy of the master.
-- `src/components/Icons.tsx` (`AppLogo`): the same shapes as a React component.
+Everything that shows the logo comes from the masters:
+
+- `public/favicon.svg` and `public/favicon-test.svg`: copies of the masters.
+- `src/components/Icons.tsx` (`AppLogo`): the same shapes as a React component, both faces.
 - PWA and Apple icons in `public/`: run `python3 scripts/make-icons.py public` (needs
   `rsvg-convert`). The maskable and Apple icons drop the rounded corners, because the phone adds
   its own.
 
-If you change the logo, change `logo.svg` first, then copy it to the favicon, update `AppLogo`
-and rerun the script.
+If you change a logo, change its master first, update `AppLogo`, then rerun the script (it
+writes both favicons and both icon sets).

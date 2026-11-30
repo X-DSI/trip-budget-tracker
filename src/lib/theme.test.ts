@@ -36,7 +36,8 @@ describe('theme preference', () => {
     applyTheme('dark');
     expect(meta.content).toBe('#020617');
     applyTheme('light');
-    expect(meta.content).toBe('#0f766e');
+    // Tests aren't the live project, so the status bar wears the test colour.
+    expect(meta.content).toBe('#312e81');
     meta.remove();
   });
 });

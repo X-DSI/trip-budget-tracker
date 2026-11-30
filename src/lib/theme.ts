@@ -1,11 +1,16 @@
 // Light / dark theme. The choice (System, Light, Dark) is stored on this device; "System" follows
 // the phone's setting. index.html applies it before React renders, so there's no flash.
 
+import { brandFor } from './brand';
+
 export type ThemePref = 'system' | 'light' | 'dark';
 export type Theme = 'light' | 'dark';
 
 export const THEME_KEY = 'tbt.theme';
-const STATUS_BAR: Record<Theme, string> = { light: '#0f766e', dark: '#020617' };
+const STATUS_BAR: Record<Theme, string> = {
+  light: brandFor(import.meta.env.VITE_FIREBASE_PROJECT_ID).statusBar,
+  dark: '#020617',
+};
 
 export function resolveTheme(pref: ThemePref, systemDark: boolean): Theme {
   if (pref === 'system') return systemDark ? 'dark' : 'light';
