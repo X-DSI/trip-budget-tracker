@@ -5,7 +5,8 @@ projects and URLs keep their `trip-budget` names; only what people see changed.
 
 **Logo:** [`logo.svg`](logo.svg) is the master (option B of five, chosen 25 Nov 2026). A pale sun
 with a `$` rises between two dark mountains, with a fan of rays across a dawn sky that fades from
-teal to orange. [`logo-512.png`](logo-512.png) is a rendered copy for documents.
+teal to orange. [`logo-512.png`](logo-512.png) is a rendered copy for documents, and
+[`logo-options.png`](logo-options.png) shows the five options it was chosen from.
 
 | Colour | Hex | Use |
 |---|---|---|
