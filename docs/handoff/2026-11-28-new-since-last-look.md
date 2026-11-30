@@ -50,7 +50,7 @@ None.
 
 ## Outcome
 **Status:** done  
-**Commits:** c686169..8ac7abc · **PR:** #24 · **CI run:** see PR #24 checks
+**Commits:** c686169..8ac7abc · **PR:** #24 (merged into the plan branch by mistake; reached `main` via #25) · **CI run:** see PR #24 checks
 
 ### Verified acceptance criteria
 - [x] Counting rules (others only, new vs edited, deleted ignored, first visit) — unit job, `src/features/expenses/unseen.test.ts`
