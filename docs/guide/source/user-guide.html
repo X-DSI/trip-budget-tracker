@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Trip Planner: User Guide</title>
+<style>
+@page { size: 148mm 210mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: "DM Sans", sans-serif; color: #1e293b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 148mm; height: 210mm; padding: 11mm 11mm 10mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; background: #fff; }
+.page:last-child { page-break-after: auto; }
+.kicker { font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #0f766e; }
+h1 { font-size: 30pt; line-height: 1.05; font-weight: 800; }
+h2 { font-size: 17pt; line-height: 1.15; font-weight: 800; margin-top: 1mm; }
+h3 { font-size: 10.5pt; font-weight: 700; margin: 3.2mm 0 1mm; color: #0f172a; }
+p, li { font-size: 9.2pt; line-height: 1.45; }
+p + p { margin-top: 1.6mm; }
+ul, ol { padding-left: 4.5mm; }
+li + li { margin-top: .9mm; }
+.chip { display: inline-block; background: #0f766e; color: #fff; border-radius: 1.2mm; padding: 0 1.4mm; font-weight: 700; font-size: 8.5pt; }
+.key { display: inline-block; border: .3mm solid #94a3b8; border-radius: 1.2mm; padding: 0 1.1mm; font-size: 8.5pt; font-weight: 700; background: #f8fafc; }
+.cols { display: flex; gap: 6mm; flex: 1; min-height: 0; margin-top: 3mm; }
+.stack { display: flex; flex-direction: column; flex: 1; min-height: 0; margin-top: 3mm; }
+.stack .text { column-count: 2; column-gap: 6mm; }
+.stack .text > * { break-inside: avoid; }
+.grp { break-inside: avoid; }
+.grp > h3:first-child { margin-top: 0; padding-top: 3.2mm; }
+.stack .shots { justify-content: center; gap: 6mm; margin-top: auto; padding-bottom: 4mm; }
+.text { flex: 1; min-width: 0; }
+.shots { display: flex; gap: 3mm; align-items: flex-start; flex: none; }
+.phone { border: 1.4mm solid #0f172a; border-radius: 4.5mm; overflow: hidden; background: #0f172a; box-shadow: 0 1mm 3mm rgba(0,0,0,.18); }
+.phone img { display: block; width: 100%; }
+.cap { font-size: 7pt; color: #64748b; text-align: center; margin-top: 1.2mm; }
+.tip { background: #f0fdfa; border-left: 1.2mm solid #14b8a6; border-radius: 1.5mm; padding: 2.2mm 3mm; margin-top: 3mm; font-size: 8.6pt; line-height: 1.4; }
+.warn { background: #fff7ed; border-left: 1.2mm solid #f97316; border-radius: 1.5mm; padding: 2.2mm 3mm; margin-top: 3mm; font-size: 8.6pt; line-height: 1.4; }
+.footer { position: absolute; left: 11mm; right: 11mm; bottom: 5mm; display: flex; justify-content: space-between; font-size: 6.8pt; color: #94a3b8; }
+.steps { list-style: none; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: 2.5mm; margin-top: 1.8mm; }
+.steps li::before { content: counter(s); flex: none; width: 5.2mm; height: 5.2mm; border-radius: 50%; background: #0f766e; color: #fff; font-weight: 800; font-size: 8pt; display: flex; align-items: center; justify-content: center; margin-top: .2mm; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 3mm; }
+.box { background: #f8fafc; border-radius: 2.5mm; padding: 2.6mm 3mm; }
+.box b { display: block; font-size: 9pt; margin-bottom: .6mm; }
+.box p { font-size: 8.3pt; line-height: 1.35; }
+/* cover */
+.cover { background: linear-gradient(175deg, #0f766e 0%, #0d9488 38%, #f59e0b 78%, #fb923c 100%); color: #fff; padding: 16mm 13mm 12mm; }
+.cover img.logo { width: 26mm; height: 26mm; border-radius: 6mm; box-shadow: 0 1.5mm 5mm rgba(0,0,0,.3); }
+.cover .kicker { color: #ccfbf1; margin-top: 9mm; }
+.cover h1 { margin-top: 2mm; }
+.cover .lead { font-size: 12.5pt; line-height: 1.4; margin-top: 4mm; color: #f0fdfa; max-width: 112mm; }
+.feat { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 8mm; }
+.feat div { background: rgba(255,255,255,.14); border-radius: 3mm; padding: 3.2mm 3.5mm; backdrop-filter: blur(2px); }
+.feat b { display: block; font-size: 10.5pt; }
+.feat span { font-size: 8.6pt; line-height: 1.35; color: #f0fdfa; }
+.cover .bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-size: 8pt; color: #fff7ed; }
+.cover .bottom b { font-size: 10pt; }
+/* illustration */
+.mock { background: #fff; border-radius: 3mm; box-shadow: 0 .8mm 3mm rgba(15,23,42,.15); overflow: hidden; }
+.tabs { display: flex; justify-content: space-around; padding: 3mm 2mm 2.4mm; font-size: 7pt; color: #64748b; font-weight: 600; border-top: .3mm solid #e2e8f0; }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 1mm; }
+.tab.on { color: #0f766e; }
+.ico { width: 5mm; height: 5mm; border: .5mm solid currentColor; border-radius: 1.2mm; position: relative; }
+.badge { position: absolute; top: -2mm; right: -2.6mm; background: #e11d48; color: #fff; font-size: 6pt; font-weight: 800; min-width: 3.8mm; height: 3.8mm; border-radius: 2mm; display: flex; align-items: center; justify-content: center; border: .35mm solid #fff; }
+.row { display: flex; align-items: center; gap: 2mm; padding: 2.2mm 3mm; font-size: 8pt; }
+.row.new { background: #f0fdfa; }
+.row .amt { margin-left: auto; font-weight: 700; }
+.lbl { background: #0d9488; color: #fff; font-size: 5.6pt; font-weight: 800; letter-spacing: .06em; padding: .3mm 1.2mm; border-radius: 2mm; margin-left: 1.2mm; }
+.wa { background: #e7fbe9; border-radius: 3mm; padding: 3mm; font-size: 7.6pt; line-height: 1.4; font-family: "DM Sans"; white-space: pre-line; border: .3mm solid #bbf7d0; }
+</style></head><body>
+
+<!-- 1. What it is -->
+<section class="page cover">
+  <img class="logo" src="../../brand/logo.svg" alt="">
+  <div class="kicker">User guide · Version 1.0</div>
+  <h1>Trip Planner</h1>
+  <p class="lead">One shared app for travelling together. Plan the days, log every expense on the road, split it fairly between families of any size, and settle up with UPI at the end.</p>
+  <div class="feat">
+    <div><b>Plan together</b><span>Dates, places, day-by-day plans and the important info everyone needs.</span></div>
+    <div><b>Track every rupee</b><span>Anyone can add an expense in seconds, and everyone sees it.</span></div>
+    <div><b>Split fairly</b><span>Equally per family, per head, dish by dish, or just for your family.</span></div>
+    <div><b>Settle easily</b><span>See who owes whom, pay with your UPI app, and share it on WhatsApp.</span></div>
+    <div><b>Works with no signal</b><span>Highways and hills are fine: it saves on your phone and syncs later.</span></div>
+    <div><b>Free, no ads</b><span>Sign in with Google. The app never touches your money.</span></div>
+  </div>
+  <div class="bottom"><span><b>5 pages · 10 minutes</b><br>Screens show a sample trip</span><span>Built with ♥ by DSI</span></div>
+</section>
+
+<!-- 2. Get started -->
+<section class="page">
+  <div class="kicker">Step 1 · Getting in</div>
+  <h2>Join your trip and install the app</h2>
+  <div class="stack">
+    <div class="text">
+      <ol class="steps">
+        <li><p>Tap the <b>invite link</b> your organiser shares (usually on WhatsApp). If it opens inside WhatsApp, choose <b>Open in Chrome</b> (Android) or <b>Open in Safari</b> (iPhone).</p></li>
+        <li><p>Tap <span class="chip">Continue with Google</span> and pick your Gmail account.</p></li>
+        <li><p>Check the trip name and who invited you, then tap <span style="white-space:nowrap"><span class="chip">Join the trip</span>.</span></p></li>
+        <li><p>Pick <b>your family</b>. Picked the wrong one? Change it on <b>Trip → Your family</b>.</p></li>
+      </ol>
+      <div class="grp"><h3>Put it on your home screen</h3>
+      <p><b>Android (Chrome):</b> tap <span class="key">⋮</span> → <b>Install app</b> or <b>Add to Home screen</b>.</p></div>
+      <p><b>iPhone (Safari):</b> tap <b>Share</b> → <b>Add to Home Screen</b>. Chrome on iPhone can't do this.</p>
+      <div class="warn">From then on, <b>open the app from its icon</b>. That's what makes it work with no signal.</div>
+      <div class="tip">Sign in once on Wi-Fi before you leave. If you see <b>"A new version is ready"</b>, tap <b>Reload</b>.</div>
+    </div>
+    <div class="shots">
+      <div style="width:36mm"><div class="phone"><img src="shots/01-signin.png"></div><div class="cap">Sign in</div></div>
+      <div style="width:36mm"><div class="phone"><img src="shots/02-invite.png"></div><div class="cap">The invitation</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Trip Planner · User guide</span><span>2</span></div>
+</section>
+
+<!-- 3. Plan -->
+<section class="page">
+  <div class="kicker">Step 2 · The trip</div>
+  <h2>Everything about the trip, in one place</h2>
+  <div class="stack">
+    <div class="text">
+      <p>The buttons along the bottom (or the side menu on a computer) take you around:</p>
+      <div class="grp"><h3>Home</h3>
+      <p>A countdown before you leave, <b>today's plan</b> while you travel, and pinned <b>important info</b> like hotel addresses and helplines. Tap <b>Days</b>, <b>Families</b>, <b>People</b> or <b>Distance</b> to jump straight there.</p></div>
+      <div class="grp"><h3>Trip and Itinerary</h3>
+      <p>The plan, day by day: drives, meals, stays and sights. Tap a place to open it in <b>Google Maps</b>. Organisers add and edit plans; everyone can see them.</p></div>
+      <div class="grp"><h3>After the trip</h3>
+      <p>The Trip page switches to a <b>recap</b>: days, places, distance and one line per day, with shortcuts to settle up.</p></div>
+      <div class="tip">Only organisers can change the dates, families, itinerary and budget. Everyone can add expenses.</div>
+    </div>
+    <div class="shots">
+      <div style="width:36mm"><div class="phone"><img src="shots/06-home.png"></div><div class="cap">Home</div></div>
+      <div style="width:36mm"><div class="phone"><img src="shots/07-itinerary.png"></div><div class="cap">Day by day</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Trip Planner · User guide</span><span>3</span></div>
+</section>
+
+<!-- 4. Expenses -->
+<section class="page">
+  <div class="kicker">Step 3 · Spending</div>
+  <h2>Add expenses as you go</h2>
+  <div class="stack">
+    <div class="text">
+      <p>Go to <b>Expenses</b> and tap <span class="chip">+ Add expense</span>. Say what it was, how much, and who paid. Then choose how to share it:</p>
+      <div class="grid2">
+        <div class="box"><b>Equal per family</b><p>Every family pays the same. Hotel, fuel, tolls.</p></div>
+        <div class="box"><b>Per head</b><p>Bigger families pay more. Tickets, buffets.</p></div>
+        <div class="box"><b>Dish by dish</b><p>Each family pays for what it ordered.</p></div>
+        <div class="box"><b>Personal</b><p>Only your family pays.</p></div>
+      </div>
+      <p style="margin-top:2.5mm">A preview shows each family's share <b>before</b> you save. Anyone can see who added or last edited an expense.</p>
+      <div class="grp"><h3>No signal? Keep going</h3>
+      <p>It's saved on your phone and marked <b>Not synced yet</b>, then sends by itself when you're back online.</p></div>
+      <div class="grp"><h3>See what others added</h3>
+      <p>A red number on <b>Expenses</b> shows what's new since you last looked, marked <b>NEW</b> or <b>EDITED</b>.</p></div>
+    </div>
+    <div class="shots">
+      <div style="width:36mm"><div class="phone"><img src="shots/08-add-expense-preview.png"></div><div class="cap">Choosing the split</div></div>
+      <div style="width:36mm"><div class="phone"><img src="shots/09-offline.png"></div><div class="cap">Saved with no signal</div></div>
+      <div style="width:40mm;align-self:center"><div class="mock">
+        <div class="row new">Lunch<span class="lbl">NEW</span><span class="amt">₹1,800</span></div>
+        <div class="tabs"><div class="tab"><div class="ico"></div>Home</div><div class="tab on"><div class="ico"><span class="badge">1</span></div>Expenses</div><div class="tab"><div class="ico"></div>Money</div></div>
+      </div><div class="cap">New since you last looked</div></div>
+
+    </div>
+  </div>
+  <div class="footer"><span>Trip Planner · User guide</span><span>4</span></div>
+</section>
+
+<!-- 5. Money -->
+<section class="page">
+  <div class="kicker">Step 4 · Settling up</div>
+  <h2>See who owes whom, and settle</h2>
+  <div class="cols">
+    <div class="text">
+      <div class="grp"><h3 style="margin-top:0">Money → Balances</h3>
+      <p>Your family's balance at the top, then each family's spending and fair share, and the <b>fewest payments</b> that square everyone up.</p></div>
+      <ul>
+        <li><b>Pay with UPI</b> opens GPay, PhonePe or Paytm with the amount filled in. You confirm in your own app.</li>
+        <li><b>Mark as paid</b> records it once the money has gone, so balances update for everyone.</li>
+        <li><b>Share on WhatsApp</b> sends the group a summary:</li>
+      </ul>
+      <div class="wa" style="margin-top:1.5mm"><b>Our trip: who owes whom</b>
+1. Family B pays Family A <b>₹1,500</b>
+&nbsp;&nbsp;&nbsp;&nbsp;UPI: familya@okicici</div>
+      <div class="grp"><h3>Money → Budget</h3>
+      <p>The budget against actual spending, and <b>where the money went</b> by category. Download every expense as a spreadsheet from <b>Expenses</b>.</p></div>
+      <div class="grp"><h3>Good to know</h3>
+      <ul>
+        <li>The app <b>never takes money</b>. It only works out amounts.</li>
+        <li>Dark mode: <b>More → Light, Dark or System</b>.</li>
+        <li>Reporting a problem? Send your organiser the <b>version line</b> at the bottom of any screen.</li>
+      </ul></div>
+    </div>
+    <div class="shots" style="width:42mm">
+      <div style="width:42mm"><div class="phone"><img src="shots/10-balances.png"></div><div class="cap">Balances</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Trip Planner v1.0 · Built with ♥ by DSI · github.com/X-DSI/trip-budget-tracker</span><span>5</span></div>
+</section>
+</body></html>

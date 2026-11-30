@@ -2,8 +2,8 @@
 
 > Updated by hand in each PR until agent-workflow's status generator exists.
 
-**Protocol version:** 0.2.0 · **First trip:** 4–7 Dec 2026 · **Feature freeze:** Sun 29 Nov ·
-[Release-freeze ADR](adr/2026-11-23-release-freeze-for-first-trip.md)
+**App version:** 1.0.0 (in use) · **Protocol version:** 0.2.0 · **First trip:** 4–7 Dec 2026 ·
+[Release-freeze ADR](adr/2026-11-23-release-freeze-for-first-trip.md) · [Trip runbook](runbook-trip.md)
 
 ## Maintainer actions pending
 
@@ -12,6 +12,8 @@
 - [x] Dev Firebase project `x-dsi-trip-budget-dev`, deploy service accounts, GitHub environments
       `preview` and `production`. Live deploy works.
 - [ ] Invite `X-DSI-agent` with Write; add the `main` ruleset.
+- [ ] Approve and merge the freeze switch (#32); set the `FREEZE` repository variable two days
+      before each trip (needs admin).
 
 ## Handoffs
 
@@ -34,16 +36,19 @@
 
 ## Next
 
-The first five handoffs are done and live. Remaining before the trip:
+v1.0.0 is the release for real trips. Before each trip, follow the [trip runbook](runbook-trip.md):
 
-- [x] Finish handoffs 6–9 before the freeze (PRs #13–#16).
-- [ ] Run the [dry run](dry-run.md) on the dev project with the families (Mon 30 Nov).
-- [ ] Manual checks on real phones: WhatsApp share, UPI app opens prefilled, add an expense in
-      under 10 s, Google sign-in on the live site, install on iPhone and Android.
-- [ ] Feature freeze end of Sun 29 Nov; after that only `fix/` PRs.
-- [ ] Create the real trip on the live site and send the invite (by Wed 2 Dec).
-- [ ] No deploys Thu 3 – Tue 8 Dec.
+- [x] Dry run on the dev site with the families (Mon 30 Nov).
+- [ ] Manual checks on real phones: WhatsApp share, UPI app opens prefilled, the spreadsheet
+      opens in Google Sheets, install on iPhone and Android.
+- [ ] Create the real trip on the live site and send the invite with the
+      [welcome image](guide/Welcome-to-Trip-Planner.jpg) and [user guide](guide/Trip-Planner-User-Guide.pdf).
+- [ ] Turn the freeze on (`FREEZE` = `true`) two days before; off after settling up.
 
-## Later (after the trip)
+## Later (v1.1 and after)
+
+- Push notifications for new expenses (needs Cloud Functions, so the Blaze plan).
+- Keep "new since you last looked" in step across a person's devices.
+- Fresh guide screenshots of the newest screens (the badge, WhatsApp share, recap).
 
 Group chat (text, images, video, polls): decided not worth the time or the paid storage it needs; WhatsApp covers it. Receipt photos and bill OCR (paid storage too).

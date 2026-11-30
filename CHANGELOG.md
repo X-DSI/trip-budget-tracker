@@ -3,6 +3,27 @@
 All notable changes to Trip Planner. Versions follow [SemVer](https://semver.org/);
 each version gathers the fragments from `changelog.d/` (see its README).
 
+## 1.0.0 (30 Nov 2026)
+
+The release for real trips. Generic guides, a trip runbook and a live-deploy freeze switch make it ready for any trip.
+
+### Added
+
+- **New since you last looked.** The Expenses tab shows a small count when someone else adds or
+  changes an expense, and those expenses are marked **New** or **Edited** when you open the page.
+  Opening it clears the count. It works offline with what's already on your phone; there are no
+  push notifications, so you see it the next time you open the app.
+- **Trip recap.** Once the trip is over, the Trip page says "Hope you had a great trip!" with links
+  to where the money went and to settle up. A recap (days, places, distance and one line per day)
+  replaces "Coming up". The full itinerary is still one tap away.
+- **Share who owes whom on WhatsApp.** Money → Balances has **Share on WhatsApp** and **Copy
+  summary**. They send the family group the payments that square everyone up (with UPI IDs), each
+  family's balance and the total so far. On phones it uses the share sheet, which also works with
+  no signal: WhatsApp sends it when you're back online.
+- **User guide, welcome image and trip runbook.** A 5-page user guide (PDF) and a welcome image
+  for WhatsApp, both generic so they work for any trip, plus a runbook for organisers: before,
+  during and after a trip, the freeze, daily backups and emergency fixes.
+
 ## 0.2.0 (25 Nov 2026)
 
 The family test build: everything up to the dry run on 30 Nov.
