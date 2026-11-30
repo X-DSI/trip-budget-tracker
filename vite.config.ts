@@ -34,8 +34,7 @@ export default defineConfig({
       manifest: {
         name: 'Trip Planner',
         short_name: 'Trip Planner',
-        description:
-          'Plan a trip with other families, track expenses offline and split them fairly.',
+        description: 'Plan a trip with other families, track expenses offline and share the costs.',
         lang: 'en-IN',
         start_url: '/',
         scope: '/',

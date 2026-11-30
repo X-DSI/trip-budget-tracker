@@ -42,7 +42,7 @@ Tick each box; write down anything odd (screenshot + phone model) in the notes a
 
 ## 2. Expenses with signal (10 min)
 
-- [ ] One adult adds a **per-head dinner** of ₹4,000. **Check:** the preview shares look fair for
+- [ ] One adult adds a **per-head dinner** of ₹4,000. **Check:** the preview shares look right for
       each family's size before saving.
 - [ ] Another adult adds **fuel** ₹3,000, *Equal per family*.
 - [ ] Someone adds a **dish-by-dish** bill: a few dishes for different families, one shared

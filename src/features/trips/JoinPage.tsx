@@ -226,7 +226,7 @@ export function InvitationCard({
       </div>
       <div className="space-y-4 p-6 text-center">
         <p className="text-slate-600">
-          Join to see the plan, add expenses and split them fairly with the other families.
+          Join to see the plan, add expenses and share the costs with the other families.
         </p>
         <Button onClick={onJoin} className="w-full">
           Join the trip
