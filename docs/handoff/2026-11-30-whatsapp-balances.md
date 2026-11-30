@@ -1,11 +1,11 @@
 ---
 title: Share "who owes whom" on WhatsApp
-status: in-progress
+status: done
 assignee: X-DSI-agent
 base_sha: 36d6311
 adrs: []
 plan_pr: 29
-impl_pr: null
+impl_pr: 30
 review: auto
 ---
 
@@ -45,3 +45,24 @@ Anything that needs a rules or data-model change.
 
 ## Attached content
 None.
+
+## Outcome
+**Status:** done  
+**Commits:** 9edcea0..156b753 (plus a lint clean-up) · **PR:** #30 · **CI run:** see PR #30 checks
+
+### Verified acceptance criteria
+- [x] The message lists payments with UPI IDs, every family's balance, the total and the "as of" time, with "settled" wording when nothing is owed — unit job, `src/features/balances/summary.test.ts`
+- [x] Copy puts that text on the clipboard; Share opens WhatsApp with it (`wa.me` path) — `e2e` job, `e2e/whatsapp.spec.ts` (`@whatsapp`), phone and desktop
+
+### Unverified (manual) criteria
+- [ ] The phone share sheet offers WhatsApp, and the message reads well in the group.
+
+### Deviations
+- The buttons sit in the Balances hero, next to your family's balance.
+- Also moved `badgeLabel` out of `NavBadge.tsx` (lint warning: a component file shouldn't export helpers).
+
+### New decisions
+- None.
+
+### Questions for the planner
+- None.

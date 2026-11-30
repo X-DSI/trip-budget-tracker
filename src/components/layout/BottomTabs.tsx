@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router';
 import { NAV_ITEMS } from './nav';
-import { NavBadge, badgeLabel } from './NavBadge';
+import { NavBadge } from './NavBadge';
+import { badgeLabel } from './badgeLabel';
 import { useUnseenExpenses } from '../../features/expenses/useUnseen';
 
 /** Phone navigation (< lg). Hidden on wide screens, where the sidebar takes over. */
