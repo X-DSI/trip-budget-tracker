@@ -8,6 +8,9 @@ import { useFamilies, useMembers } from '../trips/trips.data';
 import { isOrganizer, type Trip, type TripFamily } from '../trips/model';
 import { useExpenses } from '../expenses/expenses.data';
 import { useTripToday } from '../expenses/useTripToday';
+import { formatWhen } from '../expenses/report';
+import { copyText, shareToWhatsApp } from '../../lib/share';
+import { balancesSummary } from './summary';
 import { Chip, FamilyDot } from '../expenses/ExpenseSheet';
 import { addSettlement, setSettlementDeleted, useSettlements } from './settlements.data';
 import {
@@ -72,6 +75,22 @@ function TripBalancesView({ trip, uid }: { trip: Trip; uid: string }) {
   const anyMoney = expenses.some((e) => !e.deleted) || history.length > 0;
   const mine = myFamilyId ? result.balances[myFamilyId] : undefined;
 
+  // The same numbers as a message for the family group.
+  const [copied, setCopied] = useState<'yes' | 'no' | null>(null);
+  const summary = () =>
+    balancesSummary({
+      tripName: trip.name,
+      asOf: formatWhen(Date.now(), trip.timezone),
+      totalPaise: expenses.reduce((sum, e) => (e.deleted ? sum : sum + e.amountPaise), 0),
+      families: rows.map((f) => ({ id: f.id, name: f.name, upiId: f.upiId })),
+      balances: result.balances,
+      payments: result.payments,
+    });
+  async function copy() {
+    setCopied((await copyText(summary())) ? 'yes' : 'no');
+    setTimeout(() => setCopied(null), 2500);
+  }
+
   if (!familiesState.loading && families.length === 0) {
     return (
       <EmptyState>
@@ -95,6 +114,33 @@ function TripBalancesView({ trip, uid }: { trip: Trip; uid: string }) {
           Worked out on this phone from every expense and payment synced so far. Nothing is stored,
           so it’s always up to date.
         </p>
+        {anyMoney && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void shareToWhatsApp(summary())}
+              className="rounded-xl bg-white px-3 py-2 text-sm font-medium text-teal-800 hover:bg-teal-50"
+              data-testid="share-whatsapp"
+            >
+              Share on WhatsApp
+            </button>
+            <button
+              type="button"
+              onClick={() => void copy()}
+              className="rounded-xl bg-white/15 px-3 py-2 text-sm font-medium hover:bg-white/25"
+              data-testid="copy-summary"
+            >
+              Copy summary
+            </button>
+            <span role="status" className="text-sm text-teal-50" data-testid="copy-status">
+              {copied === 'yes'
+                ? 'Copied. Paste it in the group.'
+                : copied === 'no'
+                  ? 'Couldn’t copy on this browser.'
+                  : ''}
+            </span>
+          </div>
+        )}
       </div>
 
       {!myFamilyId && (
