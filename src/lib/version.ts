@@ -24,8 +24,12 @@ export function channel(projectId: string): 'live' | 'test' | 'local' {
   return 'local';
 }
 
-/** "v0.2.0 · 40bc231 · 25 Nov 2026" */
+/**
+ * "v1.0.0" on the live site, where a build code and date would only confuse people;
+ * "v1.0.0 · 40bc231 · 25 Nov 2026" on the test site and local builds, for bug reports.
+ */
 export function versionLabel(b: BuildInfo, timeZone = 'Asia/Kolkata'): string {
+  if (channel(b.projectId) === 'live') return `v${b.version}`;
   const date = new Intl.DateTimeFormat('en-IN', {
     day: 'numeric',
     month: 'short',

@@ -13,6 +13,13 @@ describe('version', () => {
     );
   });
 
+  it('shows only the version on the live site', () => {
+    expect(versionLabel({ ...build, projectId: 'x-dsi-trip-budget' })).toBe('v9.9.9');
+    expect(versionLabel({ ...build, projectId: 'x-dsi-trip-budget-dev' })).toMatch(
+      /^v9\.9\.9 · abc1234 · \d+ \w{3} \d{4}$/,
+    );
+  });
+
   it('links to the commit, except for local builds', () => {
     expect(commitUrl(build)).toBe('https://github.com/X-DSI/trip-budget-tracker/commit/abc1234');
     expect(commitUrl({ ...build, commit: 'local' })).toBeNull();
