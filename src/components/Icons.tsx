@@ -1,5 +1,6 @@
 // Small inline icon set (24×24, stroke-based) so the app shell needs no icon font or network.
 import { useId, type SVGProps } from 'react';
+import { brandFor } from '../lib/brand';
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -80,18 +81,49 @@ export const ShareIcon = (p: IconProps) => (
   </Icon>
 );
 
-/** The app logo. Same shapes as docs/brand/logo.svg (the master); change that first. */
+const LOGO = {
+  live: {
+    sky: ['#0f766e', '#f59e0b', '#fb923c'],
+    rays: '#fde68a',
+    sun: '#fef3c7',
+    mark: '#b45309',
+    hills: ['#134e4a', '#0f3d3a'],
+    width: '2.8',
+    join: undefined,
+    // $
+    glyph:
+      'M36.6 30.2c-.9-1.5-2.6-2.3-4.6-2.3-2.7 0-4.7 1.4-4.7 3.6 0 4.9 9.6 2.9 9.6 8 0 2.2-2.1 3.7-4.9 3.7-2.2 0-4-.9-4.9-2.4M32 27v19',
+  },
+  test: {
+    sky: ['#312e81', '#7c3aed', '#c026d3'],
+    rays: '#c4b5fd',
+    sun: '#ede9fe',
+    mark: '#6d28d9',
+    hills: ['#1e1b4b', '#172554'],
+    width: '2.6',
+    join: 'round' as const,
+    // </>
+    glyph: 'M27.6 33.2L23.6 37.8L27.6 42.4M36.4 33.2L40.4 37.8L36.4 42.4M33.6 31.6L30.4 44',
+  },
+};
+
+/**
+ * The app logo: a sun rising between two mountains. The live site shows the real one (dawn
+ * colours, $); every other build shows the test one (night colours, </>). Same shapes as
+ * docs/brand/logo.svg and docs/brand/logo-test.svg; change those first.
+ */
 export function AppLogo(props: IconProps) {
   const id = useId();
   const sky = `tp-sky-${id}`;
   const clip = `tp-clip-${id}`;
+  const c = brandFor(import.meta.env.VITE_FIREBASE_PROJECT_ID).test ? LOGO.test : LOGO.live;
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" {...props}>
       <defs>
         <linearGradient id={sky} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0f766e" />
-          <stop offset=".55" stopColor="#f59e0b" />
-          <stop offset="1" stopColor="#fb923c" />
+          <stop offset="0" stopColor={c.sky[0]} />
+          <stop offset=".55" stopColor={c.sky[1]} />
+          <stop offset="1" stopColor={c.sky[2]} />
         </linearGradient>
         <clipPath id={clip}>
           <rect width="64" height="64" rx="14" />
@@ -101,20 +133,21 @@ export function AppLogo(props: IconProps) {
         <rect width="64" height="64" fill={`url(#${sky})`} />
         <path
           d="M32 40L-7.4 33.1M32 40L-2.6 20.0M32 40L6.3 9.4M32 40L18.3 2.4M32 40L32.0 0.0M32 40L45.7 2.4M32 40L57.7 9.4M32 40L66.6 20.0M32 40L71.4 33.1"
-          stroke="#fde68a"
+          stroke={c.rays}
           strokeOpacity=".35"
           strokeWidth="5"
         />
-        <circle cx="32" cy="40" r="15" fill="#fef3c7" />
+        <circle cx="32" cy="40" r="15" fill={c.sun} />
         <path
-          d="M36.6 30.2c-.9-1.5-2.6-2.3-4.6-2.3-2.7 0-4.7 1.4-4.7 3.6 0 4.9 9.6 2.9 9.6 8 0 2.2-2.1 3.7-4.9 3.7-2.2 0-4-.9-4.9-2.4M32 27v19"
-          stroke="#b45309"
-          strokeWidth="2.8"
+          d={c.glyph}
+          stroke={c.mark}
+          strokeWidth={c.width}
           strokeLinecap="round"
+          strokeLinejoin={c.join}
           fill="none"
         />
-        <path d="M-10 64L16 36L42 64Z" fill="#134e4a" />
-        <path d="M22 64L48 33L74 64Z" fill="#0f3d3a" />
+        <path d="M-10 64L16 36L42 64Z" fill={c.hills[0]} />
+        <path d="M22 64L48 33L74 64Z" fill={c.hills[1]} />
       </g>
     </svg>
   );

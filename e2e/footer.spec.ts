@@ -3,6 +3,10 @@ import { signIn } from './helpers';
 
 test('every screen shows the version and the credits @more', async ({ page }, testInfo) => {
   const desktop = testInfo.project.name === 'desktop';
+  // e2e builds aren't the live project, so they wear the test app's name and icon.
+  await page.goto('/signin');
+  await expect(page).toHaveTitle('Trip Planner Test');
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon-test.svg');
   await signIn(page, `footer-${testInfo.project.name}-${testInfo.retry}`, 'Fay Footer');
 
   for (const path of ['/', '/expenses', '/more']) {
