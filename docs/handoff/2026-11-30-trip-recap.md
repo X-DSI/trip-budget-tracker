@@ -1,11 +1,11 @@
 ---
 title: Trip recap on the Trip page once the trip is over
-status: in-progress
+status: done
 assignee: X-DSI-agent
 base_sha: d9f9132
 adrs: []
 plan_pr: 26
-impl_pr: null
+impl_pr: 27
 review: auto
 ---
 
@@ -45,3 +45,24 @@ Anything that needs a rules or data-model change.
 
 ## Attached content
 None.
+
+## Outcome
+**Status:** done  
+**Commits:** 0dfb8be..6163d30 · **PR:** #27 · **CI run:** see PR #27 checks
+
+### Verified acceptance criteria
+- [x] Recap maths: days, unique places, km (travel legs, else the trip's estimate), per-day highlights with "+N more" — unit job, `src/features/itinerary/recap.test.ts`
+- [x] After the end date, the hero and the recap replace Coming up; before, unchanged — `e2e` job, `e2e/recap.spec.ts` (`@recap`), phone and desktop. "During" uses the existing Coming up path, which existing e2e still covers.
+
+### Unverified (manual) criteria
+- [ ] Readable in light and dark.
+
+### Deviations
+- Highlights list places before travel legs, so a day reads "Botanical Garden, Lunch…" rather than "Drive up…".
+- `useMinuteClock` moved from `Dashboard.tsx` to `src/lib/useMinuteClock.ts` to share it.
+
+### New decisions
+- Implementation PRs target `main` directly instead of stacking on the plan branch (after #24 was stranded).
+
+### Questions for the planner
+- None.
