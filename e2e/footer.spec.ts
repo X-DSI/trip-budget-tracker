@@ -5,7 +5,7 @@ test('every screen shows the version and the credits @more', async ({ page }, te
   const desktop = testInfo.project.name === 'desktop';
   await signIn(page, `footer-${testInfo.project.name}-${testInfo.retry}`, 'Fay Footer');
 
-  for (const path of ['/', '/expenses', '/more']) {
+  for (const path of ['/', '/expenses']) {
     await page.goto(path);
     // Phones: under each screen's content. Desktop: at the bottom of the sidebar.
     const footer = page.getByTestId(desktop ? 'sidebar-footer' : 'app-footer');
@@ -24,4 +24,16 @@ test('every screen shows the version and the credits @more', async ({ page }, te
       'https://github.com/X-DSI',
     );
   }
+
+  // More ends with a larger sign-off: logo, name, version and credits, on phones and desktop.
+  await page.goto('/more');
+  const about = page.getByTestId('about-footer');
+  await expect(about).toBeVisible();
+  await expect(about).toContainText('Trip Planner');
+  await expect(about.getByTestId('app-version')).toHaveText(/^v\d+\.\d+\.\d+ · \w+ · /);
+  await expect(about.getByRole('link', { name: 'DSI' })).toHaveAttribute(
+    'href',
+    'https://github.com/X-DSI',
+  );
+  if (!desktop) await expect(page.getByTestId('app-footer')).toHaveCount(0);
 });
