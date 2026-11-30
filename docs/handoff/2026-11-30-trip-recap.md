@@ -1,10 +1,10 @@
 ---
 title: Trip recap on the Trip page once the trip is over
-status: open
+status: in-progress
 assignee: X-DSI-agent
 base_sha: d9f9132
 adrs: []
-plan_pr: null
+plan_pr: 26
 impl_pr: null
 review: auto
 ---
