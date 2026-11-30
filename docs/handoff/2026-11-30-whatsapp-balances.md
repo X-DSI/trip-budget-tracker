@@ -1,10 +1,10 @@
 ---
 title: Share "who owes whom" on WhatsApp
-status: open
+status: in-progress
 assignee: X-DSI-agent
 base_sha: 36d6311
 adrs: []
-plan_pr: null
+plan_pr: 29
 impl_pr: null
 review: auto
 ---
