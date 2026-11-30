@@ -6,12 +6,16 @@ name: deploy
 #                  → `preview` environment → dev project's live channel too (dry runs)
 # Each GitHub environment holds its own VITE_FIREBASE_* variables and FIREBASE_SERVICE_ACCOUNT
 # secret. A job skips cleanly while its environment has no service account.
-# Release freeze (docs/adr/2026-11-23-release-freeze-for-first-trip.md): merges to main go live.
+# Release freeze (docs/adr/2026-11-23-release-freeze-for-first-trip.md): while the repository
+# variable FREEZE is 'true', merges to main skip the live (prod) deploy; the dev site still updates.
+# For an emergency fix during a freeze, run this workflow by hand (Actions → deploy → Run workflow)
+# from main: that deploys live on purpose. See docs/runbook-trip.md.
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -72,7 +76,11 @@ jobs:
           expires: 7d
 
   live:
-    if: github.event_name == 'push'
+    # Push to main goes live unless frozen; a manual run from main always goes live.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'push' && vars.FREEZE != 'true') ||
+      github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     environment: production
     env:
@@ -117,7 +125,7 @@ jobs:
   # main also goes live on the dev project, so dry runs have a stable address
   # (https://x-dsi-trip-budget-dev.web.app) that never touches the real trip.
   dev-live:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     environment: preview
     env:
@@ -163,3 +171,10 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: ${{ env.FIREBASE_PROJECT }}
           channelId: live
+
+  # Says so on the run when a merge did not go live because of the freeze.
+  frozen:
+    if: github.event_name == 'push' && vars.FREEZE == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "::notice::FREEZE is on, so this merge was not deployed to the live site. The dev site was updated."
