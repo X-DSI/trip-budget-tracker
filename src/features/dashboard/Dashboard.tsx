@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useAuth } from '../auth/AuthProvider';
 import { useUserProfile } from '../profile/profile.data';
@@ -29,16 +29,7 @@ import { formatINR, splitExpense } from '../../domain';
 import { useBudget } from '../budget/budget.data';
 import { useSettlements } from '../balances/settlements.data';
 import { tripBalances, yourNetLabel } from '../balances/model';
-
-/** Re-evaluates the trip phase every minute, so the screen flips at midnight on its own. */
-function useMinuteClock(): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 60_000);
-    return () => clearInterval(id);
-  }, []);
-  return now;
-}
+import { useMinuteClock } from '../../lib/useMinuteClock';
 
 export function Dashboard() {
   const { user } = useAuth();

@@ -11,6 +11,9 @@ import { NoTripCard } from './NoTripCard';
 import { formatDateRange, tripLength } from '../../lib/dates';
 import { YourFamilyCard } from './YourFamilyCard';
 import { useScrollToHash } from '../../lib/useScrollToHash';
+import { useMinuteClock } from '../../lib/useMinuteClock';
+import { tripPhase } from '../dashboard/phase';
+import { TripRecapSection } from '../itinerary/TripRecapSection';
 
 export function TripPage() {
   const { user } = useAuth();
@@ -29,10 +32,13 @@ function TripDetails({ trip, uid }: { trip: Trip; uid: string }) {
   const me = members.data.find((m) => m.uid === uid);
   const needsFamily = !members.loading && me && !me.familyId;
   useScrollToHash();
+  // Once the last day is over, the page looks back instead of ahead.
+  const now = useMinuteClock();
+  const over = tripPhase(trip, now).phase === 'after';
 
   return (
     <div className="space-y-8">
-      <TripHeader trip={trip} canEdit={canEdit} />
+      <TripHeader trip={trip} canEdit={canEdit} over={over} />
 
       {needsFamily && (
         <p
@@ -45,7 +51,11 @@ function TripDetails({ trip, uid }: { trip: Trip; uid: string }) {
       )}
 
       <div className="grid gap-8 lg:grid-cols-2">
-        <ComingUpSection trip={trip} items={itinerary.data} canEdit={canEdit} />
+        {over ? (
+          <TripRecapSection trip={trip} items={itinerary.data} />
+        ) : (
+          <ComingUpSection trip={trip} items={itinerary.data} canEdit={canEdit} />
+        )}
         <FamiliesSection
           trip={trip}
           families={families.data}
@@ -77,10 +87,20 @@ function TripDetails({ trip, uid }: { trip: Trip; uid: string }) {
   );
 }
 
-function TripHeader({ trip, canEdit }: { trip: Trip; canEdit: boolean }) {
+function TripHeader({ trip, canEdit, over }: { trip: Trip; canEdit: boolean; over: boolean }) {
   const days = trip.startDate && trip.endDate ? tripLength(trip.startDate, trip.endDate) : null;
   return (
-    <div className="rounded-3xl bg-gradient-to-br from-teal-600 to-teal-800 p-6 text-white shadow-sm lg:p-8">
+    <div
+      className={`rounded-3xl bg-gradient-to-br p-6 text-white shadow-sm lg:p-8 ${
+        over ? 'from-teal-700 via-teal-600 to-amber-500' : 'from-teal-600 to-teal-800'
+      }`}
+      data-testid="trip-hero"
+    >
+      {over && (
+        <p className="mb-3 text-2xl font-semibold lg:text-3xl" data-testid="trip-over">
+          Hope you had a great trip!
+        </p>
+      )}
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h2 className="text-2xl font-semibold break-words lg:text-3xl" data-testid="trip-name">
@@ -101,8 +121,30 @@ function TripHeader({ trip, canEdit }: { trip: Trip; canEdit: boolean }) {
         {formatDateRange(trip.startDate, trip.endDate)}
         {days != null && ` · ${days} day${days === 1 ? '' : 's'}`}
       </p>
-      {trip.notes && (
-        <p className="mt-3 max-w-prose text-sm whitespace-pre-line text-teal-50">{trip.notes}</p>
+      {over ? (
+        <>
+          <p className="mt-3 max-w-prose text-sm text-teal-50">
+            Thanks for travelling together. Settle up whenever you're ready.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link
+              to="/money/budget"
+              className="rounded-xl bg-white/15 px-3 py-2 text-sm font-medium hover:bg-white/25"
+            >
+              Where the money went
+            </Link>
+            <Link
+              to="/money/balances"
+              className="rounded-xl bg-white px-3 py-2 text-sm font-medium text-teal-800 hover:bg-teal-50"
+            >
+              Settle up
+            </Link>
+          </div>
+        </>
+      ) : (
+        trip.notes && (
+          <p className="mt-3 max-w-prose text-sm whitespace-pre-line text-teal-50">{trip.notes}</p>
+        )
       )}
     </div>
   );
