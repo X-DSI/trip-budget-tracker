@@ -272,7 +272,7 @@ function TripExpenses({ trip, uid }: { trip: Trip; uid: string }) {
         <button
           type="button"
           onClick={() => setOpen('new')}
-          className="fixed right-4 bottom-24 z-10 rounded-full bg-teal-700 px-5 py-3.5 font-medium text-white shadow-lg lg:hidden"
+          className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom)+6rem)] z-10 rounded-full bg-teal-700 px-5 py-3.5 font-medium text-white shadow-lg lg:hidden"
         >
           + Add expense
         </button>

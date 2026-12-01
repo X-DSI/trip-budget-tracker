@@ -14,7 +14,7 @@ export function AppShell() {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title={titleForPath(pathname)} />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-28 lg:px-8 lg:pt-8 lg:pb-12">
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+7rem)] lg:px-8 lg:pt-8 lg:pb-12">
           <InstallHint />
           <Outlet />
           {/* Desktop shows this in the sidebar instead; More has its own, larger one. */}
