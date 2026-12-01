@@ -33,6 +33,10 @@
 .dark .bg-white\/95 {
   background-color: rgb(15 23 42 / 0.95);
 }
+/* The floating tab bar: frosted dark glass. */
+.dark .bg-white\/75 {
+  background-color: rgb(30 41 59 / 0.72);
+}
 .dark .hover\:bg-slate-50:hover,
 .dark .enabled\:hover\:bg-slate-50:enabled:hover {
   background-color: #1e293b;

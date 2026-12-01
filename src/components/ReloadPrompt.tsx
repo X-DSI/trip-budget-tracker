@@ -17,7 +17,7 @@ export function ReloadPrompt() {
     <div
       role="status"
       data-testid="sw-toast"
-      className="fixed inset-x-4 bottom-24 z-30 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-slate-900 px-4 py-3 text-sm text-white shadow-lg lg:bottom-6"
+      className="fixed inset-x-4 bottom-[calc(env(safe-area-inset-bottom)+6rem)] z-30 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-slate-900 px-4 py-3 text-sm text-white shadow-lg lg:bottom-6"
     >
       <span className="flex-1">
         {needRefresh ? 'A new version is ready.' : 'Ready to work offline.'}
